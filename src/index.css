@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-magic-bg text-gray-100 font-outfit min-h-screen overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .envelope-3d {
+    perspective: 1000px;
+  }
+  
+  .flap-top-3d {
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .is-opened .flap-top-3d {
+    transform: rotateX(180deg);
+  }
+}
